@@ -1,0 +1,15 @@
+{
+  "name": "vaishnavi-travels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vaishnavi Travels full-stack workspace (Express/MongoDB backend + TanStack Start/React frontend)",
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('child_process'); const procs = ['backend', 'frontend'].map((dir) => spawn('npm', ['--prefix', dir, 'run', 'dev'], { stdio: 'inherit', shell: true })); const stop = () => procs.forEach((p) => p.kill()); process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "node -e \"const { spawn } = require('child_process'); const procs = [['backend', 'start'], ['frontend', 'preview']].map(([dir, script]) => spawn('npm', ['--prefix', dir, 'run', script], { stdio: 'inherit', shell: true })); const stop = () => procs.forEach((p) => p.kill()); process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+  }
+}

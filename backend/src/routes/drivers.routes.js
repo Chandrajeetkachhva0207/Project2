@@ -1,0 +1,10 @@
+import { Router } from "express";
+import Driver from "../models/Driver.js";
+import User from "../models/User.js";
+import { protect, allow } from "../middleware/auth.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+const r=Router(); r.use(protect);
+r.get("/", allow("admin"), asyncHandler(async(_q,s)=>s.json(await Driver.find().sort({createdAt:-1}))));
+r.patch("/:id", allow("admin"), asyncHandler(async(q,s)=>{const d=await Driver.findByIdAndUpdate(q.params.id,q.body,{new:true,runValidators:true});if(!d)return s.status(404).json({message:"Driver not found"});if(typeof q.body.active==="boolean"&&d.user)await User.findByIdAndUpdate(d.user,{active:q.body.active});s.json(d)}));
+r.delete("/:id", allow("admin"), asyncHandler(async(q,s)=>{const d=await Driver.findById(q.params.id);if(!d)return s.status(404).json({message:"Driver not found"});if(d.user)await User.findByIdAndDelete(d.user);await d.deleteOne();s.json({message:"Driver and login deleted"})}));
+export default r;
